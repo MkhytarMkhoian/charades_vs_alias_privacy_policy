@@ -31,6 +31,19 @@ defaults:
     values:
       lang: "sv"
 
+  - scope:
+      path: "nl"
+    values:
+      lang: "nl"
+  - scope:
+      path: "es"
+    values:
+      lang: "es"
+  - scope:
+      path: "pt"
+    values:
+      lang: "pt"
+
 
 
 
