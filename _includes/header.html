@@ -1,27 +1,44 @@
 <nav class="lang-switch" aria-label="Language switcher">
   {% comment %}
-    Compute EN and UK counterparts with language suffix as a trailing segment.
+    Compute counterparts for EN, UK, PL.
     Rules:
-    - English default pages: /, /terms/ -> UK counterparts: /uk/, /terms/uk/
-    - Ukrainian pages: /uk/, /terms/uk/ -> EN counterparts: /, /terms/
+    - EN:    /, /terms/            -> UK: /uk/,        /terms/uk/ ;  PL: /pl/,        /terms/pl/
+    - UK:    /uk/, /terms/uk/      -> EN: /,           /terms/     ;  PL: /pl/,        /terms/pl/
+    - PL:    /pl/, /terms/pl/      -> EN: /,           /terms/     ;  UK: /uk/,        /terms/uk/
+    Fallback: prefix with /uk or /pl or strip them as needed.
   {% endcomment %}
   {% assign url = page.url %}
   {% assign en_url = url %}
   {% assign uk_url = url %}
+  {% assign pl_url = url %}
   {% if url == '/' %}
     {% assign uk_url = '/uk/' %}
+    {% assign pl_url = '/pl/' %}
   {% elsif url == '/uk/' %}
     {% assign en_url = '/' %}
+    {% assign pl_url = '/pl/' %}
+  {% elsif url == '/pl/' %}
+    {% assign en_url = '/' %}
+    {% assign uk_url = '/uk/' %}
   {% elsif url == '/terms/' %}
     {% assign uk_url = '/terms/uk/' %}
+    {% assign pl_url = '/terms/pl/' %}
   {% elsif url == '/terms/uk/' %}
     {% assign en_url = '/terms/' %}
+    {% assign pl_url = '/terms/pl/' %}
+  {% elsif url == '/terms/pl/' %}
+    {% assign en_url = '/terms/' %}
+    {% assign uk_url = '/terms/uk/' %}
   {% else %}
-    {% comment %}Fallbacks for other paths if added in future{% endcomment %}
     {% if url contains '/uk/' %}
       {% assign en_url = url | remove_first: '/uk/' | prepend: '/' %}
+      {% assign pl_url = url | replace: '/uk/', '/pl/' %}
+    {% elsif url contains '/pl/' %}
+      {% assign en_url = url | remove_first: '/pl/' | prepend: '/' %}
+      {% assign uk_url = url | replace: '/pl/', '/uk/' %}
     {% else %}
       {% assign uk_url = url | prepend: '/uk' %}
+      {% assign pl_url = url | prepend: '/pl' %}
     {% endif %}
   {% endif %}
   <style>
@@ -31,12 +48,11 @@
     .lang-switch a.active { font-weight: 600; text-decoration: underline; }
     .lang-switch .sep { color: #888; margin: 0 2px; }
   </style>
-  {% assign is_uk = page.lang == 'uk' %}
-  {% if is_uk == false and (url == '/uk/' or url == '/terms/uk/' or url contains '/uk/') %}
-    {% assign is_uk = true %}
-  {% endif %}
-  <a href="{{ en_url | relative_url }}" class="{% unless is_uk %}active{% endunless %}" hreflang="en" lang="en">EN</a>
+  {% assign current_lang = page.lang | default: 'en' %}
+  <a href="{{ en_url | relative_url }}" class="{% if current_lang == 'en' %}active{% endif %}" hreflang="en" lang="en">EN</a>
   <span class="sep">·</span>
-  <a href="{{ uk_url | relative_url }}" class="{% if is_uk %}active{% endif %}" hreflang="uk" lang="uk">UK</a>
+  <a href="{{ uk_url | relative_url }}" class="{% if current_lang == 'uk' %}active{% endif %}" hreflang="uk" lang="uk">UK</a>
+  <span class="sep">·</span>
+  <a href="{{ pl_url | relative_url }}" class="{% if current_lang == 'pl' %}active{% endif %}" hreflang="pl" lang="pl">PL</a>
 </nav>
 

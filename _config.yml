@@ -6,5 +6,10 @@ defaults:
       path: "uk"
     values:
       lang: "uk"
+  - scope:
+      path: "pl"
+    values:
+      lang: "pl"
+
 
 #theme: minima
