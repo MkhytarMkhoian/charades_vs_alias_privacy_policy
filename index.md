@@ -2,6 +2,9 @@
 
 [Term and Conditions]({{ "/terms/" | relative_url }})
 
+[Українська версія]({{ "/uk/" | relative_url }})
+
+
 # Privacy Policy
 Last updated: June 10, 2025
 

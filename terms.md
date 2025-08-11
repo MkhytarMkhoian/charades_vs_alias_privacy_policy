@@ -3,6 +3,9 @@ layout: default
 title: Term and Conditions
 permalink: /terms/
 ---
+
+[Українська версія]({{ "/uk/terms/" | relative_url }})
+
 ## Terms and Conditions for Charades Vs Alias
 
 # Terms and Conditions
@@ -52,7 +55,7 @@ Your access to and use of the Service is also conditioned on Your acceptance of 
 
 ## License Grant
 
-This app is licensed, not sold, to you by the Company for use strictly in accordance with the terms of this agreement.  
+This app is licensed, not sold, to you by the Company for use strictly in accordance with the terms of this agreement.
 
 You are granted a limited, non-exclusive, non-transferable, revocable license to use **Charades Vs Alias** on any device you own or control, as permitted by the relevant app store's usage rules:
 
@@ -74,7 +77,7 @@ You may **not**:
 
 ## Consent to Data Collection
 
-By using the Application, you consent to the collection and processing of data as described in our [Privacy Policy](https://yourdomain.com/privacy-policy).  
+By using the Application, you consent to the collection and processing of data as described in our [Privacy Policy](https://yourdomain.com/privacy-policy).
 
 We may collect anonymized analytics (e.g., Google Firebase, Sentry), crash logs, and usage data to improve performance and Application reliability.
 
@@ -84,10 +87,10 @@ We may collect anonymized analytics (e.g., Google Firebase, Sentry), crash logs,
 
 If you purchase a subscription or in-app content, you agree to the billing terms of the platform used:
 
-- **Apple App Store:** Subscriptions and in-app purchases are processed via your Apple ID.  
+- **Apple App Store:** Subscriptions and in-app purchases are processed via your Apple ID.
   See [Apple Billing Support](https://support.apple.com/billing)[^3].
 
-- **Google Play Store:** Subscriptions and in-app purchases are processed via your Google account.  
+- **Google Play Store:** Subscriptions and in-app purchases are processed via your Google account.
   See [Google Play Billing Help](https://support.google.com/googleplay/answer/2476088)[^4].
 
 Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period via your account settings.
@@ -103,14 +106,14 @@ The Application may offer a free trial period for certain subscription features.
   - **Apple App Store:** [Manage Subscriptions](https://support.apple.com/en-us/HT202039)
   - **Google Play Store:** [Cancel a Subscription](https://support.google.com/googleplay/answer/7018481)
 
-No charges will be made if you cancel before the trial ends.  
+No charges will be made if you cancel before the trial ends.
 You may not be eligible to receive more than one trial per subscription feature.
 
 ---
 
 ## User-Generated Content
 
-If the Application allows you to submit content (e.g., custom words), you agree not to submit anything offensive, illegal, or infringing. 
+If the Application allows you to submit content (e.g., custom words), you agree not to submit anything offensive, illegal, or infringing.
 
 We reserve the right to remove any such content at our sole discretion.
 
@@ -127,7 +130,7 @@ We strongly advise You to read the terms and conditions and privacy policies of 
 
 ## Termination
 
-You may terminate it by uninstalling the Application.  
+You may terminate it by uninstalling the Application.
 
 It will also terminate automatically if you fail to comply with any term of this agreement.
 
@@ -198,7 +201,7 @@ If you have any questions about these Terms and Conditions, You can contact us:
 
 ## Footnotes
 
-[^1]: Apple Standard EULA – https://www.apple.com/legal/internet-services/itunes/dev/stdeula/  
-[^2]: Google Play Terms of Service – https://play.google.com/intl/en/about/play-terms/  
-[^3]: Apple Billing Help – https://support.apple.com/billing  
+[^1]: Apple Standard EULA – https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+[^2]: Google Play Terms of Service – https://play.google.com/intl/en/about/play-terms/
+[^3]: Apple Billing Help – https://support.apple.com/billing
 [^4]: Google Play Billing – https://support.google.com/googleplay/answer/2476088
