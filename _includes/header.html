@@ -1,10 +1,9 @@
 <nav class="lang-switch" aria-label="Language switcher">
   {% comment %}
-    Compute counterparts for EN, UK, PL, DE, FR.
+    Compute counterparts for EN, UK, PL, DE, FR, FI, NO, SV.
     Rules:
-    - EN: /, /terms/ -> UK:/uk/, /terms/uk/ ; PL:/pl/, /terms/pl/ ; DE:/de/, /terms/de/ ; FR:/fr/, /terms/fr/
-    - Each localized page maps back to EN and sideways to others accordingly.
-    Fallbacks: prefix with /uk, /pl, /de, /fr or replace existing language segment.
+    - EN: /, /terms/ -> UK:/uk/, PL:/pl/, DE:/de/, FR:/fr/, FI:/fi/, NO:/no/, SV:/sv/ and same under /terms/
+    - Localized pages map back to EN and sideways to others accordingly.
   {% endcomment %}
   {% assign url = page.url %}
   {% assign en_url = url %}
@@ -12,82 +11,106 @@
   {% assign pl_url = url %}
   {% assign de_url = url %}
   {% assign fr_url = url %}
+  {% assign fi_url = url %}
+  {% assign no_url = url %}
+  {% assign sv_url = url %}
   {% if url == '/' %}
-    {% assign uk_url = '/uk/' %}
-    {% assign pl_url = '/pl/' %}
-    {% assign de_url = '/de/' %}
-    {% assign fr_url = '/fr/' %}
+    {% assign uk_url = '/uk/' %}{% assign pl_url = '/pl/' %}{% assign de_url = '/de/' %}{% assign fr_url = '/fr/' %}{% assign fi_url = '/fi/' %}{% assign no_url = '/no/' %}{% assign sv_url = '/sv/' %}
   {% elsif url == '/uk/' %}
-    {% assign en_url = '/' %}
-    {% assign pl_url = '/pl/' %}
-    {% assign de_url = '/de/' %}
-    {% assign fr_url = '/fr/' %}
+    {% assign en_url = '/' %}{% assign pl_url = '/pl/' %}{% assign de_url = '/de/' %}{% assign fr_url = '/fr/' %}{% assign fi_url = '/fi/' %}{% assign no_url = '/no/' %}{% assign sv_url = '/sv/' %}
   {% elsif url == '/pl/' %}
-    {% assign en_url = '/' %}
-    {% assign uk_url = '/uk/' %}
-    {% assign de_url = '/de/' %}
-    {% assign fr_url = '/fr/' %}
+    {% assign en_url = '/' %}{% assign uk_url = '/uk/' %}{% assign de_url = '/de/' %}{% assign fr_url = '/fr/' %}{% assign fi_url = '/fi/' %}{% assign no_url = '/no/' %}{% assign sv_url = '/sv/' %}
   {% elsif url == '/de/' %}
-    {% assign en_url = '/' %}
-    {% assign uk_url = '/uk/' %}
-    {% assign pl_url = '/pl/' %}
-    {% assign fr_url = '/fr/' %}
+    {% assign en_url = '/' %}{% assign uk_url = '/uk/' %}{% assign pl_url = '/pl/' %}{% assign fr_url = '/fr/' %}{% assign fi_url = '/fi/' %}{% assign no_url = '/no/' %}{% assign sv_url = '/sv/' %}
   {% elsif url == '/fr/' %}
-    {% assign en_url = '/' %}
-    {% assign uk_url = '/uk/' %}
-    {% assign pl_url = '/pl/' %}
-    {% assign de_url = '/de/' %}
+    {% assign en_url = '/' %}{% assign uk_url = '/uk/' %}{% assign pl_url = '/pl/' %}{% assign de_url = '/de/' %}{% assign fi_url = '/fi/' %}{% assign no_url = '/no/' %}{% assign sv_url = '/sv/' %}
+  {% elsif url == '/fi/' %}
+    {% assign en_url = '/' %}{% assign uk_url = '/uk/' %}{% assign pl_url = '/pl/' %}{% assign de_url = '/de/' %}{% assign fr_url = '/fr/' %}{% assign no_url = '/no/' %}{% assign sv_url = '/sv/' %}
+  {% elsif url == '/no/' %}
+    {% assign en_url = '/' %}{% assign uk_url = '/uk/' %}{% assign pl_url = '/pl/' %}{% assign de_url = '/de/' %}{% assign fr_url = '/fr/' %}{% assign fi_url = '/fi/' %}{% assign sv_url = '/sv/' %}
+  {% elsif url == '/sv/' %}
+    {% assign en_url = '/' %}{% assign uk_url = '/uk/' %}{% assign pl_url = '/pl/' %}{% assign de_url = '/de/' %}{% assign fr_url = '/fr/' %}{% assign fi_url = '/fi/' %}{% assign no_url = '/no/' %}
   {% elsif url == '/terms/' %}
-    {% assign uk_url = '/terms/uk/' %}
-    {% assign pl_url = '/terms/pl/' %}
-    {% assign de_url = '/terms/de/' %}
-    {% assign fr_url = '/terms/fr/' %}
+    {% assign uk_url = '/terms/uk/' %}{% assign pl_url = '/terms/pl/' %}{% assign de_url = '/terms/de/' %}{% assign fr_url = '/terms/fr/' %}{% assign fi_url = '/terms/fi/' %}{% assign no_url = '/terms/no/' %}{% assign sv_url = '/terms/sv/' %}
   {% elsif url == '/terms/uk/' %}
-    {% assign en_url = '/terms/' %}
-    {% assign pl_url = '/terms/pl/' %}
-    {% assign de_url = '/terms/de/' %}
-    {% assign fr_url = '/terms/fr/' %}
+    {% assign en_url = '/terms/' %}{% assign pl_url = '/terms/pl/' %}{% assign de_url = '/terms/de/' %}{% assign fr_url = '/terms/fr/' %}{% assign fi_url = '/terms/fi/' %}{% assign no_url = '/terms/no/' %}{% assign sv_url = '/terms/sv/' %}
   {% elsif url == '/terms/pl/' %}
-    {% assign en_url = '/terms/' %}
-    {% assign uk_url = '/terms/uk/' %}
-    {% assign de_url = '/terms/de/' %}
-    {% assign fr_url = '/terms/fr/' %}
+    {% assign en_url = '/terms/' %}{% assign uk_url = '/terms/uk/' %}{% assign de_url = '/terms/de/' %}{% assign fr_url = '/terms/fr/' %}{% assign fi_url = '/terms/fi/' %}{% assign no_url = '/terms/no/' %}{% assign sv_url = '/terms/sv/' %}
   {% elsif url == '/terms/de/' %}
-    {% assign en_url = '/terms/' %}
-    {% assign uk_url = '/terms/uk/' %}
-    {% assign pl_url = '/terms/pl/' %}
-    {% assign fr_url = '/terms/fr/' %}
+    {% assign en_url = '/terms/' %}{% assign uk_url = '/terms/uk/' %}{% assign pl_url = '/terms/pl/' %}{% assign fr_url = '/terms/fr/' %}{% assign fi_url = '/terms/fi/' %}{% assign no_url = '/terms/no/' %}{% assign sv_url = '/terms/sv/' %}
   {% elsif url == '/terms/fr/' %}
-    {% assign en_url = '/terms/' %}
-    {% assign uk_url = '/terms/uk/' %}
-    {% assign pl_url = '/terms/pl/' %}
-    {% assign de_url = '/terms/de/' %}
+    {% assign en_url = '/terms/' %}{% assign uk_url = '/terms/uk/' %}{% assign pl_url = '/terms/pl/' %}{% assign de_url = '/terms/de/' %}{% assign fi_url = '/terms/fi/' %}{% assign no_url = '/terms/no/' %}{% assign sv_url = '/terms/sv/' %}
+  {% elsif url == '/terms/fi/' %}
+    {% assign en_url = '/terms/' %}{% assign uk_url = '/terms/uk/' %}{% assign pl_url = '/terms/pl/' %}{% assign de_url = '/terms/de/' %}{% assign fr_url = '/terms/fr/' %}{% assign no_url = '/terms/no/' %}{% assign sv_url = '/terms/sv/' %}
+  {% elsif url == '/terms/no/' %}
+    {% assign en_url = '/terms/' %}{% assign uk_url = '/terms/uk/' %}{% assign pl_url = '/terms/pl/' %}{% assign de_url = '/terms/de/' %}{% assign fr_url = '/terms/fr/' %}{% assign fi_url = '/terms/fi/' %}{% assign sv_url = '/terms/sv/' %}
+  {% elsif url == '/terms/sv/' %}
+    {% assign en_url = '/terms/' %}{% assign uk_url = '/terms/uk/' %}{% assign pl_url = '/terms/pl/' %}{% assign de_url = '/terms/de/' %}{% assign fr_url = '/terms/fr/' %}{% assign fi_url = '/terms/fi/' %}{% assign no_url = '/terms/no/' %}
   {% else %}
     {% if url contains '/uk/' %}
       {% assign en_url = url | remove_first: '/uk/' | prepend: '/' %}
       {% assign pl_url = url | replace: '/uk/', '/pl/' %}
       {% assign de_url = url | replace: '/uk/', '/de/' %}
       {% assign fr_url = url | replace: '/uk/', '/fr/' %}
+      {% assign fi_url = url | replace: '/uk/', '/fi/' %}
+      {% assign no_url = url | replace: '/uk/', '/no/' %}
+      {% assign sv_url = url | replace: '/uk/', '/sv/' %}
     {% elsif url contains '/pl/' %}
       {% assign en_url = url | remove_first: '/pl/' | prepend: '/' %}
       {% assign uk_url = url | replace: '/pl/', '/uk/' %}
       {% assign de_url = url | replace: '/pl/', '/de/' %}
       {% assign fr_url = url | replace: '/pl/', '/fr/' %}
+      {% assign fi_url = url | replace: '/pl/', '/fi/' %}
+      {% assign no_url = url | replace: '/pl/', '/no/' %}
+      {% assign sv_url = url | replace: '/pl/', '/sv/' %}
     {% elsif url contains '/de/' %}
       {% assign en_url = url | remove_first: '/de/' | prepend: '/' %}
       {% assign uk_url = url | replace: '/de/', '/uk/' %}
       {% assign pl_url = url | replace: '/de/', '/pl/' %}
       {% assign fr_url = url | replace: '/de/', '/fr/' %}
+      {% assign fi_url = url | replace: '/de/', '/fi/' %}
+      {% assign no_url = url | replace: '/de/', '/no/' %}
+      {% assign sv_url = url | replace: '/de/', '/sv/' %}
     {% elsif url contains '/fr/' %}
       {% assign en_url = url | remove_first: '/fr/' | prepend: '/' %}
       {% assign uk_url = url | replace: '/fr/', '/uk/' %}
       {% assign pl_url = url | replace: '/fr/', '/pl/' %}
       {% assign de_url = url | replace: '/fr/', '/de/' %}
+      {% assign fi_url = url | replace: '/fr/', '/fi/' %}
+      {% assign no_url = url | replace: '/fr/', '/no/' %}
+      {% assign sv_url = url | replace: '/fr/', '/sv/' %}
+    {% elsif url contains '/fi/' %}
+      {% assign en_url = url | remove_first: '/fi/' | prepend: '/' %}
+      {% assign uk_url = url | replace: '/fi/', '/uk/' %}
+      {% assign pl_url = url | replace: '/fi/', '/pl/' %}
+      {% assign de_url = url | replace: '/fi/', '/de/' %}
+      {% assign fr_url = url | replace: '/fi/', '/fr/' %}
+      {% assign no_url = url | replace: '/fi/', '/no/' %}
+      {% assign sv_url = url | replace: '/fi/', '/sv/' %}
+    {% elsif url contains '/no/' %}
+      {% assign en_url = url | remove_first: '/no/' | prepend: '/' %}
+      {% assign uk_url = url | replace: '/no/', '/uk/' %}
+      {% assign pl_url = url | replace: '/no/', '/pl/' %}
+      {% assign de_url = url | replace: '/no/', '/de/' %}
+      {% assign fr_url = url | replace: '/no/', '/fr/' %}
+      {% assign fi_url = url | replace: '/no/', '/fi/' %}
+      {% assign sv_url = url | replace: '/no/', '/sv/' %}
+    {% elsif url contains '/sv/' %}
+      {% assign en_url = url | remove_first: '/sv/' | prepend: '/' %}
+      {% assign uk_url = url | replace: '/sv/', '/uk/' %}
+      {% assign pl_url = url | replace: '/sv/', '/pl/' %}
+      {% assign de_url = url | replace: '/sv/', '/de/' %}
+      {% assign fr_url = url | replace: '/sv/', '/fr/' %}
+      {% assign fi_url = url | replace: '/sv/', '/fi/' %}
+      {% assign no_url = url | replace: '/sv/', '/no/' %}
     {% else %}
       {% assign uk_url = url | prepend: '/uk' %}
       {% assign pl_url = url | prepend: '/pl' %}
       {% assign de_url = url | prepend: '/de' %}
       {% assign fr_url = url | prepend: '/fr' %}
+      {% assign fi_url = url | prepend: '/fi' %}
+      {% assign no_url = url | prepend: '/no' %}
+      {% assign sv_url = url | prepend: '/sv' %}
     {% endif %}
   {% endif %}
   <style>
@@ -97,11 +120,14 @@
   </style>
   {% assign current_lang = page.lang | default: 'en' %}
   <select id="lang-select" aria-label="Language" onchange="var v=this.value; if(v){ window.location.href=v; }">
-    <option value="{{ en_url | relative_url }}" {% if current_lang == 'en' %}selected{% endif %}>EN</option>
-    <option value="{{ uk_url | relative_url }}" {% if current_lang == 'uk' %}selected{% endif %}>UK</option>
-    <option value="{{ pl_url | relative_url }}" {% if current_lang == 'pl' %}selected{% endif %}>PL</option>
-    <option value="{{ de_url | relative_url }}" {% if current_lang == 'de' %}selected{% endif %}>DE</option>
-    <option value="{{ fr_url | relative_url }}" {% if current_lang == 'fr' %}selected{% endif %}>FR</option>
+    <option value="{{ en_url | relative_url }}" {% if current_lang == 'en' %}selected{% endif %}>English</option>
+    <option value="{{ uk_url | relative_url }}" {% if current_lang == 'uk' %}selected{% endif %}>Українська</option>
+    <option value="{{ pl_url | relative_url }}" {% if current_lang == 'pl' %}selected{% endif %}>Polski</option>
+    <option value="{{ de_url | relative_url }}" {% if current_lang == 'de' %}selected{% endif %}>Deutsch</option>
+    <option value="{{ fr_url | relative_url }}" {% if current_lang == 'fr' %}selected{% endif %}>Français</option>
+    <option value="{{ fi_url | relative_url }}" {% if current_lang == 'fi' %}selected{% endif %}>Suomi</option>
+    <option value="{{ no_url | relative_url }}" {% if current_lang == 'no' %}selected{% endif %}>Norsk</option>
+    <option value="{{ sv_url | relative_url }}" {% if current_lang == 'sv' %}selected{% endif %}>Svenska</option>
   </select>
 </nav>
 

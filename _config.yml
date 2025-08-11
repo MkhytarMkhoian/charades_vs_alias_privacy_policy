@@ -18,6 +18,19 @@ defaults:
       path: "fr"
     values:
       lang: "fr"
+  - scope:
+      path: "fi"
+    values:
+      lang: "fi"
+  - scope:
+      path: "no"
+    values:
+      lang: "no"
+  - scope:
+      path: "sv"
+    values:
+      lang: "sv"
+
 
 
 
