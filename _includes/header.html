@@ -1,0 +1,42 @@
+<nav class="lang-switch" aria-label="Language switcher">
+  {% comment %}
+    Compute EN and UK counterparts with language suffix as a trailing segment.
+    Rules:
+    - English default pages: /, /terms/ -> UK counterparts: /uk/, /terms/uk/
+    - Ukrainian pages: /uk/, /terms/uk/ -> EN counterparts: /, /terms/
+  {% endcomment %}
+  {% assign url = page.url %}
+  {% assign en_url = url %}
+  {% assign uk_url = url %}
+  {% if url == '/' %}
+    {% assign uk_url = '/uk/' %}
+  {% elsif url == '/uk/' %}
+    {% assign en_url = '/' %}
+  {% elsif url == '/terms/' %}
+    {% assign uk_url = '/terms/uk/' %}
+  {% elsif url == '/terms/uk/' %}
+    {% assign en_url = '/terms/' %}
+  {% else %}
+    {% comment %}Fallbacks for other paths if added in future{% endcomment %}
+    {% if url contains '/uk/' %}
+      {% assign en_url = url | remove_first: '/uk/' | prepend: '/' %}
+    {% else %}
+      {% assign uk_url = url | prepend: '/uk' %}
+    {% endif %}
+  {% endif %}
+  <style>
+    .lang-switch { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif; font-size: 14px; padding: 12px 16px; text-align: right; }
+    .lang-switch a { color: #0366d6; text-decoration: none; margin: 0 4px; }
+    .lang-switch a:hover { text-decoration: underline; }
+    .lang-switch a.active { font-weight: 600; text-decoration: underline; }
+    .lang-switch .sep { color: #888; margin: 0 2px; }
+  </style>
+  {% assign is_uk = page.lang == 'uk' %}
+  {% if is_uk == false and (url == '/uk/' or url == '/terms/uk/' or url contains '/uk/') %}
+    {% assign is_uk = true %}
+  {% endif %}
+  <a href="{{ en_url | relative_url }}" class="{% unless is_uk %}active{% endunless %}" hreflang="en" lang="en">EN</a>
+  <span class="sep">·</span>
+  <a href="{{ uk_url | relative_url }}" class="{% if is_uk %}active{% endif %}" hreflang="uk" lang="uk">UK</a>
+</nav>
+

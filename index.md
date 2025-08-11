@@ -1,9 +1,12 @@
+---
+layout: default
+title: Privacy Policy
+lang: en
+---
+
 ## Privacy Policy for Charades Vs Alias
 
 [Term and Conditions]({{ "/terms/" | relative_url }})
-
-[Українська версія]({{ "/uk/" | relative_url }})
-
 
 # Privacy Policy
 Last updated: June 10, 2025

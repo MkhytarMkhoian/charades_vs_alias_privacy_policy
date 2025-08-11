@@ -5,7 +5,7 @@ permalink: /uk/
 
 ## Політика конфіденційності для Charades Vs Alias
 
-[Умови та положення]({{ "/uk/terms/" | relative_url }}) · [English version]({{ "/" | relative_url }})
+[Умови та положення]({{ "/terms/uk/" | relative_url }})
 
 # Політика конфіденційності
 Останнє оновлення: 10 червня 2025 р.

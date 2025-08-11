@@ -2,9 +2,9 @@
 layout: default
 title: Term and Conditions
 permalink: /terms/
----
+lang: en
 
-[Українська версія]({{ "/uk/terms/" | relative_url }})
+---
 
 ## Terms and Conditions for Charades Vs Alias
 

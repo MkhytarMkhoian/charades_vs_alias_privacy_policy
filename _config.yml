@@ -1,2 +1,10 @@
 name: Privacy Policy for Charades Vs Alias
-title: null
+
+# Set default language for all content under uk/ directory
+defaults:
+  - scope:
+      path: "uk"
+    values:
+      lang: "uk"
+
+#theme: minima
