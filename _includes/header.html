@@ -1,58 +1,107 @@
 <nav class="lang-switch" aria-label="Language switcher">
   {% comment %}
-    Compute counterparts for EN, UK, PL.
+    Compute counterparts for EN, UK, PL, DE, FR.
     Rules:
-    - EN:    /, /terms/            -> UK: /uk/,        /terms/uk/ ;  PL: /pl/,        /terms/pl/
-    - UK:    /uk/, /terms/uk/      -> EN: /,           /terms/     ;  PL: /pl/,        /terms/pl/
-    - PL:    /pl/, /terms/pl/      -> EN: /,           /terms/     ;  UK: /uk/,        /terms/uk/
-    Fallback: prefix with /uk or /pl or strip them as needed.
+    - EN: /, /terms/ -> UK:/uk/, /terms/uk/ ; PL:/pl/, /terms/pl/ ; DE:/de/, /terms/de/ ; FR:/fr/, /terms/fr/
+    - Each localized page maps back to EN and sideways to others accordingly.
+    Fallbacks: prefix with /uk, /pl, /de, /fr or replace existing language segment.
   {% endcomment %}
   {% assign url = page.url %}
   {% assign en_url = url %}
   {% assign uk_url = url %}
   {% assign pl_url = url %}
+  {% assign de_url = url %}
+  {% assign fr_url = url %}
   {% if url == '/' %}
     {% assign uk_url = '/uk/' %}
     {% assign pl_url = '/pl/' %}
+    {% assign de_url = '/de/' %}
+    {% assign fr_url = '/fr/' %}
   {% elsif url == '/uk/' %}
     {% assign en_url = '/' %}
     {% assign pl_url = '/pl/' %}
+    {% assign de_url = '/de/' %}
+    {% assign fr_url = '/fr/' %}
   {% elsif url == '/pl/' %}
     {% assign en_url = '/' %}
     {% assign uk_url = '/uk/' %}
+    {% assign de_url = '/de/' %}
+    {% assign fr_url = '/fr/' %}
+  {% elsif url == '/de/' %}
+    {% assign en_url = '/' %}
+    {% assign uk_url = '/uk/' %}
+    {% assign pl_url = '/pl/' %}
+    {% assign fr_url = '/fr/' %}
+  {% elsif url == '/fr/' %}
+    {% assign en_url = '/' %}
+    {% assign uk_url = '/uk/' %}
+    {% assign pl_url = '/pl/' %}
+    {% assign de_url = '/de/' %}
   {% elsif url == '/terms/' %}
     {% assign uk_url = '/terms/uk/' %}
     {% assign pl_url = '/terms/pl/' %}
+    {% assign de_url = '/terms/de/' %}
+    {% assign fr_url = '/terms/fr/' %}
   {% elsif url == '/terms/uk/' %}
     {% assign en_url = '/terms/' %}
     {% assign pl_url = '/terms/pl/' %}
+    {% assign de_url = '/terms/de/' %}
+    {% assign fr_url = '/terms/fr/' %}
   {% elsif url == '/terms/pl/' %}
     {% assign en_url = '/terms/' %}
     {% assign uk_url = '/terms/uk/' %}
+    {% assign de_url = '/terms/de/' %}
+    {% assign fr_url = '/terms/fr/' %}
+  {% elsif url == '/terms/de/' %}
+    {% assign en_url = '/terms/' %}
+    {% assign uk_url = '/terms/uk/' %}
+    {% assign pl_url = '/terms/pl/' %}
+    {% assign fr_url = '/terms/fr/' %}
+  {% elsif url == '/terms/fr/' %}
+    {% assign en_url = '/terms/' %}
+    {% assign uk_url = '/terms/uk/' %}
+    {% assign pl_url = '/terms/pl/' %}
+    {% assign de_url = '/terms/de/' %}
   {% else %}
     {% if url contains '/uk/' %}
       {% assign en_url = url | remove_first: '/uk/' | prepend: '/' %}
       {% assign pl_url = url | replace: '/uk/', '/pl/' %}
+      {% assign de_url = url | replace: '/uk/', '/de/' %}
+      {% assign fr_url = url | replace: '/uk/', '/fr/' %}
     {% elsif url contains '/pl/' %}
       {% assign en_url = url | remove_first: '/pl/' | prepend: '/' %}
       {% assign uk_url = url | replace: '/pl/', '/uk/' %}
+      {% assign de_url = url | replace: '/pl/', '/de/' %}
+      {% assign fr_url = url | replace: '/pl/', '/fr/' %}
+    {% elsif url contains '/de/' %}
+      {% assign en_url = url | remove_first: '/de/' | prepend: '/' %}
+      {% assign uk_url = url | replace: '/de/', '/uk/' %}
+      {% assign pl_url = url | replace: '/de/', '/pl/' %}
+      {% assign fr_url = url | replace: '/de/', '/fr/' %}
+    {% elsif url contains '/fr/' %}
+      {% assign en_url = url | remove_first: '/fr/' | prepend: '/' %}
+      {% assign uk_url = url | replace: '/fr/', '/uk/' %}
+      {% assign pl_url = url | replace: '/fr/', '/pl/' %}
+      {% assign de_url = url | replace: '/fr/', '/de/' %}
     {% else %}
       {% assign uk_url = url | prepend: '/uk' %}
       {% assign pl_url = url | prepend: '/pl' %}
+      {% assign de_url = url | prepend: '/de' %}
+      {% assign fr_url = url | prepend: '/fr' %}
     {% endif %}
   {% endif %}
   <style>
     .lang-switch { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif; font-size: 14px; padding: 12px 16px; text-align: right; }
-    .lang-switch a { color: #0366d6; text-decoration: none; margin: 0 4px; }
-    .lang-switch a:hover { text-decoration: underline; }
-    .lang-switch a.active { font-weight: 600; text-decoration: underline; }
-    .lang-switch .sep { color: #888; margin: 0 2px; }
+    .lang-switch select { font-size: 14px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #111; }
+    .lang-switch select:focus { outline: none; border-color: #0366d6; box-shadow: 0 0 0 3px rgba(3,102,214,.2); }
   </style>
   {% assign current_lang = page.lang | default: 'en' %}
-  <a href="{{ en_url | relative_url }}" class="{% if current_lang == 'en' %}active{% endif %}" hreflang="en" lang="en">EN</a>
-  <span class="sep">·</span>
-  <a href="{{ uk_url | relative_url }}" class="{% if current_lang == 'uk' %}active{% endif %}" hreflang="uk" lang="uk">UK</a>
-  <span class="sep">·</span>
-  <a href="{{ pl_url | relative_url }}" class="{% if current_lang == 'pl' %}active{% endif %}" hreflang="pl" lang="pl">PL</a>
+  <select id="lang-select" aria-label="Language" onchange="var v=this.value; if(v){ window.location.href=v; }">
+    <option value="{{ en_url | relative_url }}" {% if current_lang == 'en' %}selected{% endif %}>EN</option>
+    <option value="{{ uk_url | relative_url }}" {% if current_lang == 'uk' %}selected{% endif %}>UK</option>
+    <option value="{{ pl_url | relative_url }}" {% if current_lang == 'pl' %}selected{% endif %}>PL</option>
+    <option value="{{ de_url | relative_url }}" {% if current_lang == 'de' %}selected{% endif %}>DE</option>
+    <option value="{{ fr_url | relative_url }}" {% if current_lang == 'fr' %}selected{% endif %}>FR</option>
+  </select>
 </nav>
 

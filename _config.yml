@@ -10,6 +10,15 @@ defaults:
       path: "pl"
     values:
       lang: "pl"
+  - scope:
+      path: "de"
+    values:
+      lang: "de"
+  - scope:
+      path: "fr"
+    values:
+      lang: "fr"
+
 
 
 #theme: minima
