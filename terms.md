@@ -77,7 +77,7 @@ You may **not**:
 
 ## Consent to Data Collection
 
-By using the Application, you consent to the collection and processing of data as described in our [Privacy Policy](https://yourdomain.com/privacy-policy).
+By using the Application, you consent to the collection and processing of data as described in our [Privacy Policy]({{ "/" | relative_url }}).
 
 We may collect anonymized analytics (e.g., Google Firebase, Sentry), crash logs, and usage data to improve performance and Application reliability.
 
