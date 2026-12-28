@@ -27,6 +27,14 @@ defaults:
     values:
       lang: "no"
   - scope:
+      path: "nb"
+    values:
+      lang: "nb"
+  - scope:
+      path: "it"
+    values:
+      lang: "it"
+  - scope:
       path: "sv"
     values:
       lang: "sv"
